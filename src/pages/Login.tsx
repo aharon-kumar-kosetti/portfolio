@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { supabase, configured } from '../lib/supabase';
 
 const Login = () => {
   const [username, setUsername] = useState('');
@@ -11,6 +11,7 @@ const Login = () => {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!configured) { setError('Sign-in requires a configured Supabase project.'); return }
     setLoading(true);
     setError(null);
 

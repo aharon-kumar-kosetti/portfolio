@@ -17,7 +17,7 @@ values (
   '{
     "name": "Aharon Kumar Kosetti",
     "role": "Full-Stack Developer",
-    "tagline": "I build scalable, real-world applications — from hackathon-winning products to AI-driven systems.",
+    "tagline": "I build full-stack apps, experiment with AI agents, and make videos about what I learn.",
     "location": "Amalapuram, Andhra Pradesh, India",
     "email": "kaharonkumar@gmail.com",
     "phone": "+91 7702897528",
@@ -77,20 +77,6 @@ values (
       "stars": 2,
       "forks": 0,
       "featured": true,
-      "span": ""
-    },
-    {
-      "id": "dsa-365",
-      "name": "DSA-365-Days",
-      "badge": "365 days",
-      "description": "A year of data structures and algorithms in Java — clean code, optimal approaches, and interview preparation.",
-      "points": [],
-      "stack": ["Java", "DSA"],
-      "repo": "https://github.com/aharon-kumar-kosetti/DSA-365-Days",
-      "demo": null,
-      "stars": 2,
-      "forks": 0,
-      "featured": false,
       "span": ""
     }
   ]'::jsonb,

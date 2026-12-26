@@ -1,139 +1,207 @@
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion"
-import { ArrowUpRight, GitFork, Star } from "lucide-react"
-import type { MouseEvent } from "react"
-import { useData } from "../context/DataContext"
-import { Reveal, SectionHeading, Tag } from "./ui"
+import { useState } from "react"
+import {
+  ArrowUpRight,
+  FileText,
+  Languages,
+  Mic,
+  ScanLine,
+  ShieldCheck,
+  Volume2,
+  Plus,
+} from "lucide-react"
+import { useData } from "../context/useData"
+import { GitHubIcon } from "./social-icons"
 
-function ProjectCard({ p, i }: { p: any; i: number }) {
-  const mx = useMotionValue(-300)
-  const my = useMotionValue(-300)
-  const bg = useMotionTemplate`radial-gradient(360px circle at ${mx}px ${my}px, rgba(201,188,174,0.22), transparent 70%)`
-
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    mx.set(e.clientX - r.left)
-    my.set(e.clientY - r.top)
-  }
-  const onLeave = () => {
-    mx.set(-300)
-    my.set(-300)
-  }
-
+function SaaradhiArt() {
   return (
-    <Reveal delay={i * 0.08} className={p.span}>
-      <motion.div
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
-        whileHover={{ y: -6 }}
-        transition={{ type: "spring", stiffness: 300, damping: 24 }}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card p-7 card-shadow transition-shadow duration-500 hover:card-shadow-lg"
-      >
-        <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: bg }} />
-
-        <div className="relative flex items-start justify-between gap-4">
-          <div>
-            {p.badge && (
-              <span
-                style={{ "--tilt": "-2deg" } as React.CSSProperties}
-                className="mb-3 inline-block rotate-[-2deg] rounded-lg bg-warm px-3 py-1 font-display text-xs font-bold text-fg"
-              >
-                {p.badge}
-              </span>
-            )}
-            <h3 className="font-display text-2xl font-bold tracking-tight">{p.name}</h3>
-          </div>
-          <div className="flex items-center gap-3 font-display text-xs font-medium text-muted">
-            {p.stars > 0 && (
-              <span className="inline-flex items-center gap-1">
-                <Star size={13} className="fill-accent text-accent" /> {p.stars}
-              </span>
-            )}
-            {p.forks > 0 && (
-              <span className="inline-flex items-center gap-1">
-                <GitFork size={13} /> {p.forks}
-              </span>
-            )}
-          </div>
+    <div className="visual saaradhi" aria-hidden="true">
+      <div className="phone">
+        <div className="phone-head">
+          <Languages size="1.2em" /> Saaradhi
         </div>
-
-        <p className="relative mt-4 text-[15px] leading-relaxed text-muted">{p.description}</p>
-
-        {p.points && p.points.length > 0 && (
-          <ul className="relative mt-4 space-y-2 text-sm text-muted">
-            {p.points.map((pt: string) => (
-              <li key={pt} className="flex gap-2">
-                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-warm-deep" />
-                {pt}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="relative mt-auto pt-6">
-          <div className="flex flex-wrap gap-2">
-            {p.stack.map((s: string) => (
-              <Tag key={s}>{s}</Tag>
-            ))}
-          </div>
-          <div className="mt-5 flex items-center gap-5">
-            <a
-              href={p.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-display text-sm font-medium transition-colors hover:text-accent"
-            >
-              Code <ArrowUpRight size={14} />
-            </a>
-            {p.demo && (
-              <a
-                href={p.demo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-display text-sm font-medium transition-colors hover:text-accent"
-              >
-                Live demo <ArrowUpRight size={14} />
-              </a>
-            )}
-          </div>
+        <div lang="te">నమస్తే!</div>
+        <b>How can I help?</b>
+        <div className="scan">
+          <ScanLine size="1.65em" /> Scan a document
         </div>
-      </motion.div>
-    </Reveal>
+        <div className="tools">
+          <FileText size="1.5em" />
+          <Mic size="1.5em" />
+          <ShieldCheck size="1.5em" />
+        </div>
+      </div>
+      <span className="audio-chip">
+        <Volume2 size="1.2em" /> <i />
+      </span>
+      <span className="lang-chip">
+        <span lang="te">అ</span> / A
+      </span>
+    </div>
   )
 }
 
-export default function Work() {
-  const { projects } = useData()
-  const featured = projects.filter((p) => p.featured)
-  const rest = projects.filter((p) => !p.featured)
+function Tokens() {
+  const [weighted, setWeighted] = useState(false)
   return (
-    <section id="work" className="mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading
-        eyebrow="Selected Work"
-        title="Products built to win, and to last."
-        sub="From 24-hour hackathon sprints to production features — every project solves a real problem end to end."
-      />
-      <div className="grid gap-6 md:grid-cols-2">
-        {featured.map((p, i) => (
-          <ProjectCard key={p.id} p={p} i={i} />
-        ))}
-        {rest.map((p, i) => (
-          <ProjectCard key={p.id} p={p} i={i + featured.length} />
-        ))}
-        <Reveal delay={0.2}>
-          <a
-            href="https://github.com/aharon-kumar-kosetti?tab=repositories"
-            target="_blank"
-            rel="noreferrer"
-            className="group flex h-full min-h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-warm-deep/60 p-7 text-muted card-shadow-none transition-all duration-500 hover:border-ink/40 hover:text-fg"
-          >
-            <span className="font-display text-xl font-bold">View all repositories</span>
-            <span className="inline-flex items-center gap-1.5 font-display text-sm font-medium">
-              18 public repos on GitHub
-              <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </span>
-          </a>
-        </Reveal>
+    <div className="visual bpe">
+      <div className="lab">
+        <div role="group" aria-label="Compare BPE merge strategies">
+          {["Raw counts", "Equal weighting"].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={weighted === Boolean(i)}
+              onClick={() => setWeighted(Boolean(i))}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          {["government", "ప్రభుత్వం"].map((word, i) => {
+            const count = weighted ? (i ? 5 : 3) : 4
+            return (
+              <div key={word} className="token-row">
+                <span lang={i ? "te" : "en"}>{word}</span>
+                <span>{count} tokens</span>
+                <div aria-hidden="true">
+                  {Array.from({ length: count }, (_, n) => (
+                    <i key={n} />
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </div>
+    </div>
+  )
+}
+
+function External({ href, label, subject }: { href: string; label: string; subject?: string }) {
+  return (
+    <a
+      className="out"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={subject ? label + " for " + subject : undefined}
+    >
+      {label}
+      <ArrowUpRight size={17} />
+    </a>
+  )
+}
+
+type Project = {
+  id: string
+  name: string
+  repo: string
+  demo?: string
+  results?: string
+  badge?: string
+  description: string
+  stack: string[]
+  points?: string[]
+}
+
+function Details({ project }: { project: Project }) {
+  return (
+    <div className="project-body">
+      <p>{project.description}</p>
+      {!!project.points?.length && (
+        <ul>
+          {project.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+      <div className="tags">
+        {project.stack.map((s) => (
+          <span key={s}>{s}</span>
+        ))}
+      </div>
+      <div className="links">
+        <External href={project.repo} label="Source code" subject={project.name} />
+        {project.results && <External href={project.results} label="Validation results" />}
+        {project.demo && <External href={project.demo} label="Live demo" subject={project.name} />}
+      </div>
+    </div>
+  )
+}
+
+// These two editorial features also work with the original Supabase seed.
+// A matching CMS record overrides the copy without duplicating the project.
+const features: Project[] = [
+  {
+    id: "saaradhi",
+    name: "Saaradhi",
+    repo: "https://github.com/aharon-kumar-kosetti/saaradhi",
+    description:
+      "An Android app that explains forms and notices in Telugu, Hindi and English. It helps older adults spot possible scams and prepare documents before an office visit.",
+    stack: ["React Native", "Expo", "NestJS"],
+  },
+  {
+    id: "bilingual-bpe-tokenizer",
+    name: "Telugu–English BPE tokenizer",
+    repo: "https://github.com/aharon-kumar-kosetti/bilingual-bpe-tokenizer",
+    results:
+      "https://github.com/aharon-kumar-kosetti/bilingual-bpe-tokenizer/blob/main/experiments/1024.md",
+    description:
+      "I trained two tokenizers on 35,398 sentence pairs. Giving both languages equal weight used 2.77% fewer English tokens and 3.44% more Telugu tokens on validation data.",
+    stack: ["Python", "NLP", "Byte-pair encoding"],
+  },
+]
+
+function matches(a: Project, b: Project) {
+  return a.id === b.id || a.repo?.toLowerCase().replace(/\/$/, "") === b.repo
+}
+
+export default function Work() {
+  const { projects, profile } = useData()
+  // Older CMS snapshots can still return this retired project. Leave the editor's data intact.
+  const retired = /(?:^|\/)dsa[-_ ]?365(?:[-_ ]?days)?(?:\/|$)/i
+  const archive = projects.filter(
+    (p) =>
+      ![p.id, p.name, p.repo].some((value) => retired.test(value?.trim())) &&
+      !features.some((feature) => matches(p, feature)),
+  )
+  return (
+    <section id="work" className="wrap block-section">
+      <div className="work-head">
+        <h2>Selected work</h2>
+        <a className="out" href={profile.github + "?tab=repositories"} target="_blank" rel="noreferrer">
+          <GitHubIcon size={18} />
+          All repositories <ArrowUpRight size={17} />
+        </a>
+      </div>
+      <div className="features">
+        {features.map((feature, i) => {
+          const project = { ...feature, ...projects.find((p) => matches(p, feature)) }
+          return (
+            <article key={feature.id}>
+              {i ? <Tokens /> : <SaaradhiArt />}
+              <div className="category">{i ? "AI research" : "Mobile app"}</div>
+              <h3>{project.name}</h3>
+              <Details project={project} />
+            </article>
+          )
+        })}
+      </div>
+      {archive.length > 0 && (
+        <div className="archive">
+          <h3>More projects</h3>
+          {archive.map((p) => (
+            <details key={p.id}>
+              <summary>
+                <strong>{p.name}</strong>
+                <span>{p.badge || p.stack.slice(0, 2).join(" · ")}</span>
+                <Plus size={22} />
+              </summary>
+              <Details project={p} />
+            </details>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

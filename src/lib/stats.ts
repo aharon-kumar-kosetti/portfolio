@@ -6,6 +6,7 @@ export type SocialStats = {
 
 /** Reads public counts from the site's same-origin Vercel Function. */
 export async function fetchSocialStats(): Promise<SocialStats | null> {
+  if (location.protocol === "file:") return null
   try {
     const response = await fetch("/api/social-stats", { cache: "no-store" })
     if (!response.ok) return null

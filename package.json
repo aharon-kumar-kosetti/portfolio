@@ -7,9 +7,13 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "offline": "node scripts/offline.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/caveat": "^6.0.0",
+    "@fontsource/noto-sans-telugu": "^6.0.0",
     "@supabase/supabase-js": "^2.112.3",
     "@use-gesture/react": "^10.3.1",
     "framer-motion": "^13.1.0",
