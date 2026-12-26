@@ -1,7 +1,7 @@
 # Aharon Kumar Kosetti — portfolio
 
 Use Node 24 and npm. From this folder run the following commands.
-
+ 
 ```sh
 npm ci
 npm run dev
