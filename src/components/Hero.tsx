@@ -40,6 +40,7 @@ export default function Hero() {
   const { profile } = useData()
   const parts = profile.name.trim().split(/\s+/)
   const location = profile.location.split(",").map((s: string) => s.trim())
+  const letters = (word: string) => Array.from(word).map((letter, i) => <i key={i}>{letter}</i>)
   return (
     <section className="wrap hero" aria-labelledby="name">
       <div className="intro">
@@ -48,9 +49,9 @@ export default function Hero() {
           Open to SDE &amp; AI internships
         </p>
         <h1 id="name" aria-label={profile.name}>
-          <b>{parts[0]}</b>
+          <b>{letters(parts[0])}</b>
           <br />
-          <b>{parts.length > 1 && parts.at(-1)}</b>
+          <b>{parts.length > 1 && letters(parts.at(-1)!)}</b>
           <span>.</span>
         </h1>
         <p className="lede">

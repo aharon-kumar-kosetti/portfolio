@@ -61,18 +61,7 @@ export function startMotion() {
             ],
             850,
           )
-          const ink = target.querySelector<SVGPathElement>(".loop path")
-          if (ink) {
-            const length = ink.getTotalLength()
-            play(
-              ink,
-              [
-                { strokeDasharray: String(length), strokeDashoffset: String(length) },
-                { strokeDasharray: String(length), strokeDashoffset: "0" },
-              ],
-              820,
-            )
-          }
+          drawArrow(target)
           play(
             target.querySelector(".rays"),
             [{ scale: ".75", opacity: 0.3 }, { scale: "1.08" }, { scale: "1", opacity: 1 }],
@@ -135,6 +124,21 @@ export function startMotion() {
     { threshold: 0.15 },
   )
 
+  function drawArrow(target: Element) {
+    const ink = target.querySelector<SVGPathElement>(".loop path")
+    if (ink) {
+      const length = ink.getTotalLength()
+      play(
+        ink,
+        [
+          { strokeDasharray: String(length), strokeDashoffset: String(length) },
+          { strokeDasharray: String(length), strokeDashoffset: "0" },
+        ],
+        820,
+      )
+    }
+  }
+
   function pulse(card: Element) {
     play(
       card.querySelector(".audio-chip i"),
@@ -163,8 +167,6 @@ export function startMotion() {
   const tokens = new MutationObserver(sweep)
   const example = root.querySelector(".lab [aria-live]")
   if (example) tokens.observe(example, { subtree: true, childList: true, characterData: true })
-  const app = root.querySelector(".saaradhi")
-  app?.addEventListener("pointerenter", () => pulse(app), options)
   root.addEventListener(
     "toggle",
     (event) => {
@@ -182,6 +184,117 @@ export function startMotion() {
     { ...options, capture: true },
   )
 
+  // Pointer actions are decorative. Links and native controls keep their first tap.
+  const timers = new Map<HTMLElement, number>()
+  const interactive = root.querySelectorAll<HTMLElement>(
+    "#name,.print,.features article,.archive summary,.stack>div,.timeline article,.channels a,.socials a,.primary,.resume,.contact a",
+  )
+  function activate(el: HTMLElement) {
+    if (el.classList.contains("is-playing")) return
+    el.classList.add("is-playing")
+    if (el.id === "name") {
+      el.querySelectorAll("i").forEach((letter, i) => {
+        play(
+          letter,
+          [
+            { translate: "0 0", rotate: "0deg" },
+            {
+              translate: "0 -.115em",
+              rotate: i % 2 ? "5deg" : "-5deg",
+              color: "#ff5b2b",
+              textShadow: "0 .045em #1b1b18",
+              offset: 0.4,
+            },
+            { translate: "0 .025em", rotate: "0deg", offset: 0.8 },
+            { translate: "0 0", rotate: "0deg" },
+          ],
+          530,
+          i * 43,
+        )
+      })
+    } else if (el.matches(".print")) {
+      drawArrow(el)
+      play(
+        el.querySelector(".sticker"),
+        [
+          { rotate: "0deg", scale: "1" },
+          { rotate: "-18deg", scale: "1.15", offset: 0.18 },
+          { rotate: "372deg", scale: "1.08", offset: 0.8 },
+          { rotate: "360deg", scale: "1" },
+        ],
+        870,
+      )
+      play(
+        el.querySelector(".rays"),
+        [{ scale: ".4", opacity: 0.2 }, { scale: "1.24", opacity: 1 }, { scale: "1" }],
+        550,
+      )
+    } else if (el.querySelector(".saaradhi")) {
+      pulse(el)
+    } else if (el.querySelector(".lab")) {
+      sweep()
+    }
+  }
+
+  // Track only the currently moving pointer, and batch layout reads once per frame.
+  let frame = 0
+  let pointer: PointerEvent | undefined
+  function track(event: PointerEvent) {
+    pointer = event
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      const el = (pointer?.target as Element | null)?.closest<HTMLElement>(
+        ".features article,.primary,.resume,.archive summary",
+      )
+      if (!el || !pointer || !el.classList.contains("is-playing")) return
+      const r = el.getBoundingClientRect()
+      const x = (pointer.clientX - r.left) / r.width
+      const y = (pointer.clientY - r.top) / r.height
+      el.style.setProperty("--spot-x", x * 100 + "%")
+      el.style.setProperty("--spot-y", y * 100 + "%")
+      el.style.setProperty("--drift-x", (x - 0.5) * 14 + "px")
+      el.style.setProperty("--drift-y", (y - 0.5) * 10 + "px")
+    })
+  }
+  for (const el of interactive) {
+    const off = () => el.classList.remove("is-playing")
+    el.addEventListener(
+      "pointerenter",
+      (event) => {
+        if (event.pointerType !== "touch") activate(el)
+      },
+      options,
+    )
+    el.addEventListener(
+      "pointerleave",
+      (event) => {
+        if (event.pointerType !== "touch") off()
+      },
+      options,
+    )
+    el.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (event.pointerType !== "touch") return
+        activate(el)
+        track(event)
+        window.clearTimeout(timers.get(el))
+        timers.set(
+          el,
+          window.setTimeout(() => {
+            off()
+            timers.delete(el)
+          }, 950),
+        )
+      },
+      { ...options, passive: true },
+    )
+    el.addEventListener("pointercancel", off, options)
+    if (el.matches(".features article,.primary,.resume,.archive summary")) {
+      el.addEventListener("pointermove", track, { ...options, passive: true })
+    }
+  }
   // Independent rotate preserves the original angle and hover transitions.
   // Only schedule a frame in response to mouse movement, never an idle loop.
   const print = root.querySelector<HTMLElement>(".print")
@@ -218,6 +331,13 @@ export function startMotion() {
   }
   return () => {
     listeners.abort()
+    cancelAnimationFrame(frame)
+    for (const id of timers.values()) window.clearTimeout(id)
+    for (const el of interactive) {
+      el.classList.remove("is-playing")
+      for (const property of ["--drift-x", "--drift-y", "--spot-x", "--spot-y"])
+        el.style.removeProperty(property)
+    }
     reset()
     photo?.style.removeProperty("transition")
     enter.disconnect()

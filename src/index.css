@@ -1395,3 +1395,266 @@ body {
     translate: 0 0;
   }
 }
+
+/* Keep the resting layout unchanged. All decoration stays out of the hit area. */
+#name i {
+  display: inline-block;
+  font-style: normal;
+  transform-origin: 50% 95%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio {
+    --spring: cubic-bezier(0.2, 0.85, 0.24, 1.2);
+    --glide: cubic-bezier(0.18, 0.8, 0.27, 1);
+  }
+  .print.is-playing .photo {
+    transform: rotate(-1.5deg) scale(1.035);
+  }
+  .print.is-playing .photo:after {
+    opacity: 0.62;
+    background-position: 0 0;
+  }
+  .print.is-playing .sticker {
+    transform: rotate(-9deg);
+  }
+  .print.is-playing .loop path {
+    stroke: var(--orange);
+  }
+  .intro .lede strong,
+  .contact a,
+  .out {
+    background: linear-gradient(#ffb58a, #ffb58a) left bottom / 0 0.28em no-repeat;
+    transition:
+      background-size 0.36s var(--glide),
+      color 0.2s;
+  }
+  .intro .lede strong:hover,
+  .contact a:is(.is-playing, :focus-visible),
+  .out:is(:hover, :focus-visible) {
+    background-size: 100% 0.28em;
+  }
+  .portfolio :is(.primary, .resume) {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    transition:
+      translate 0.34s var(--glide),
+      transform 0.28s var(--spring),
+      color 0.18s,
+      box-shadow 0.28s;
+  }
+  .portfolio :is(.primary, .resume):before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--orange);
+    border-radius: inherit;
+    pointer-events: none;
+    transform: translateY(107%);
+    transition: transform 0.32s var(--glide);
+  }
+  .portfolio :is(.primary, .resume):is(.is-playing, :focus-visible) {
+    color: #171611;
+    translate: var(--drift-x, 0) var(--drift-y, 0);
+    box-shadow: 0 4px 0 #1b1b18;
+    transform: translateY(-3px);
+  }
+  .portfolio :is(.primary, .resume):is(.is-playing, :focus-visible):before {
+    transform: none;
+  }
+  .socials a,
+  .contact button {
+    border-radius: 50%;
+    transition:
+      transform 0.38s var(--spring),
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .socials a:is(.is-playing, :focus-visible),
+  .contact button:is(:hover, :focus-visible) {
+    color: var(--color-fg);
+    background: var(--orange);
+    transform: translateY(-5px) rotate(-10deg);
+  }
+  .features article {
+    position: relative;
+    isolation: isolate;
+    border-radius: 20px;
+    transition: transform 0.45s var(--spring);
+  }
+  .features article:before {
+    content: "";
+    position: absolute;
+    inset: -12px -12px -16px;
+    border-radius: 30px;
+    background:
+      radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), #ffe0c5, transparent 90%),
+      #fffefa;
+    box-shadow:
+      0 20px 45px -18px #362a1a40,
+      0 0 0 1px #25170012;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .features article:is(.is-playing, :focus-within) {
+    transform: translateY(-8px);
+  }
+  .features article:is(.is-playing, :focus-within):before {
+    opacity: 1;
+  }
+  .features .visual:before {
+    pointer-events: none;
+  }
+  .features article:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 20px;
+    background: radial-gradient(
+      195px circle at var(--spot-x, 50%) var(--spot-y, 28%),
+      #ffffffe0,
+      transparent
+    );
+    opacity: 0;
+    mix-blend-mode: soft-light;
+    transition: opacity 0.22s;
+  }
+  .features article.is-playing:after {
+    opacity: 0.56;
+  }
+  .features article.is-playing .phone {
+    transform: translateY(-5%) rotate(-2deg);
+  }
+  .features article.is-playing .lang-chip {
+    translate: -10px -7px;
+    rotate: -9deg;
+  }
+  .features article.is-playing .audio-chip {
+    translate: 10px -6px;
+    rotate: 9deg;
+  }
+  .features article.is-playing .lab {
+    translate: 0 -4px;
+  }
+  .features .tags span {
+    transition:
+      transform 0.35s var(--spring),
+      background 0.3s;
+  }
+  .features article.is-playing .tags span {
+    transform: translateY(-3px);
+    background: #e7f6f1;
+  }
+  .features article.is-playing:nth-child(2) .tags span {
+    background: #efeafd;
+  }
+  .features .tags span:nth-child(2) {
+    transition-delay: 45ms;
+  }
+  .features .tags span:nth-child(3) {
+    transition-delay: 90ms;
+  }
+
+  .archive summary,
+  .stack > div,
+  .timeline article,
+  .channels a {
+    position: relative;
+    isolation: isolate;
+    transition:
+      transform 0.38s var(--glide),
+      color 0.25s;
+  }
+  .archive summary:before,
+  .stack > div:before,
+  .timeline article:before,
+  .channels a:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 4px -12px;
+    border-radius: 10px;
+    background: linear-gradient(102deg, #ffe2c8, #fffefa);
+    transform-origin: left;
+    transform: scaleX(0.45);
+    opacity: 0;
+    transition:
+      transform 0.45s var(--glide),
+      opacity 0.28s;
+  }
+  .archive summary:before {
+    background: radial-gradient(220px circle at var(--spot-x, 0) 50%, #ffc39d, transparent), #ffead9;
+  }
+  .archive summary:is(.is-playing, :focus-visible):before,
+  .stack > div.is-playing:before,
+  .timeline article.is-playing:before,
+  .channels a:is(.is-playing, :focus-visible):before {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .stack > div:first-child:before,
+  .timeline article:before,
+  .channels a:before {
+    top: -9px;
+    bottom: -9px;
+  }
+  .timeline article + article:before {
+    top: 23px;
+  }
+  .archive summary strong,
+  .stack dt,
+  .timeline h3 {
+    transition: transform 0.43s var(--spring);
+  }
+  .archive summary:is(.is-playing, :focus-visible) strong,
+  .stack > div.is-playing dt,
+  .timeline article.is-playing h3 {
+    transform: translateX(9px);
+    color: var(--color-fg);
+  }
+  .archive summary svg {
+    transition:
+      rotate 0.42s var(--spring),
+      transform 0.28s,
+      background-color 0.3s;
+    border-radius: 50%;
+  }
+  .archive summary:is(.is-playing, :focus-visible) svg {
+    rotate: 90deg;
+    background: var(--orange);
+  }
+  .channels a:is(.is-playing, :focus-visible) {
+    transform: translateY(-6px) rotate(-2deg);
+    color: var(--color-fg);
+  }
+  .channels a:is(.is-playing, :focus-visible) svg:first-child {
+    rotate: -12deg;
+    translate: 0 -3px;
+  }
+  @media (max-width: 960px) {
+    .features article:before {
+      inset: -7px -7px -10px;
+      border-radius: 24px;
+    }
+  }
+  @media (max-width: 700px) {
+    .features article:is(.is-playing, :focus-within) {
+      transform: translateY(-4px);
+    }
+    .archive summary:before,
+    .stack > div:before,
+    .timeline article:before,
+    .channels a:before {
+      left: -6px;
+      right: -6px;
+    }
+    .portfolio :is(.primary, .resume).is-playing {
+      translate: 0 0;
+    }
+  }
+}
