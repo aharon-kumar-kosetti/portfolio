@@ -187,7 +187,7 @@ export function startMotion() {
   // Pointer actions are decorative. Links and native controls keep their first tap.
   const timers = new Map<HTMLElement, number>()
   const interactive = root.querySelectorAll<HTMLElement>(
-    "#name,.print,.features article,.archive summary,.stack>div,.timeline article,.channels a,.socials a,.primary,.resume,.contact a",
+    "#name,.print,.sticker,.features article,.archive summary,.stack>div,.timeline article,.channels a,.socials a,.primary,.resume,.contact a",
   )
   function activate(el: HTMLElement) {
     if (el.classList.contains("is-playing")) return
@@ -215,20 +215,13 @@ export function startMotion() {
     } else if (el.matches(".print")) {
       drawArrow(el)
       play(
-        el.querySelector(".sticker"),
-        [
-          { rotate: "0deg", scale: "1" },
-          { rotate: "-18deg", scale: "1.15", offset: 0.18 },
-          { rotate: "372deg", scale: "1.08", offset: 0.8 },
-          { rotate: "360deg", scale: "1" },
-        ],
-        870,
-      )
-      play(
         el.querySelector(".rays"),
         [{ scale: ".4", opacity: 0.2 }, { scale: "1.24", opacity: 1 }, { scale: "1" }],
         550,
       )
+    } else if (el.matches(".sticker")) {
+      // Only the lettering spins, and only when the stamp itself is targeted.
+      play(el.querySelector("text"), [{ rotate: "0deg" }, { rotate: "360deg" }], 870)
     } else if (el.querySelector(".saaradhi")) {
       pulse(el)
     } else if (el.querySelector(".lab")) {
@@ -308,7 +301,6 @@ export function startMotion() {
     photo?.style.removeProperty("rotate")
   }
   if (print && photo && matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    photo.style.transition = "transform .46s " + ease + ", rotate .32s " + ease
     print.addEventListener(
       "pointermove",
       (event) => {
@@ -339,7 +331,6 @@ export function startMotion() {
         el.style.removeProperty(property)
     }
     reset()
-    photo?.style.removeProperty("transition")
     enter.disconnect()
     tokens.disconnect()
     for (const animation of playing) animation.cancel()
