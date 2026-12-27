@@ -1,3 +1,4 @@
+import Wave from "./Wave"
 import { useState } from "react"
 import {
   ArrowUpRight,
@@ -52,7 +53,7 @@ function Tokens() {
               aria-pressed={weighted === Boolean(i)}
               onClick={() => setWeighted(Boolean(i))}
             >
-              {label}
+              <Wave>{label}</Wave>
             </button>
           ))}
         </div>

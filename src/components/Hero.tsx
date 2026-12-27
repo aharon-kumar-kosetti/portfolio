@@ -1,3 +1,4 @@
+import Wave from "./Wave"
 import { ArrowDown, Mail, MapPin } from "lucide-react"
 import { useData } from "../context/useData"
 import { GitHubIcon, LinkedInIcon } from "./social-icons"
@@ -60,17 +61,25 @@ export default function Hero() {
         </p>
         <div className="actions">
           <a href="#work" className="primary">
-            View my work <ArrowDown size={18} />
+            <Wave>
+              View my work <ArrowDown size={18} />
+            </Wave>
           </a>
           <div className="socials">
             <a href={profile.github} aria-label="GitHub" target="_blank" rel="noreferrer">
-              <GitHubIcon size={22} />
+              <Wave>
+                <GitHubIcon size={22} />
+              </Wave>
             </a>
             <a href={profile.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer">
-              <LinkedInIcon size={21} />
+              <Wave>
+                <LinkedInIcon size={21} />
+              </Wave>
             </a>
             <a href={"mailto:" + profile.email} aria-label="Email Aharon">
-              <Mail size={24} />
+              <Wave>
+                <Mail size={24} />
+              </Wave>
             </a>
           </div>
         </div>

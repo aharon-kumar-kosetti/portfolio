@@ -109,6 +109,29 @@ export function startMotion() {
             690,
           )
           sweep()
+        } else if (target.matches("h2")) {
+          // Lift headings without clipping accents, descenders or focus outlines.
+          play(
+            target,
+            [
+              { translate: "0 24px", opacity: 0.46 },
+              { translate: "0 -2px", opacity: 1, offset: 0.78 },
+              { translate: "0 0", opacity: 1 },
+            ],
+            720,
+          )
+        } else if (target.matches(".features .tags, .channels")) {
+          Array.from(target.children).forEach((item, i) => {
+            play(
+              item,
+              [
+                { translate: "0 14px", opacity: 0.5 },
+                { translate: "0 0", opacity: 1 },
+              ],
+              510,
+              i * 55,
+            )
+          })
         } else {
           play(
             target,
@@ -161,7 +184,7 @@ export function startMotion() {
   }
   root
     .querySelectorAll(
-      ".print,.visual,.work-head h2,.split h2,.contact h2,.timeline article,.archive summary",
+      ".print,.visual,.work-head h2,.split h2,.contact h2,.timeline article,.archive summary,.bio p,.stack>div,.features .tags,.channels",
     )
     .forEach((el) => enter.observe(el))
   const tokens = new MutationObserver(sweep)
@@ -187,7 +210,7 @@ export function startMotion() {
   // Pointer actions are decorative. Links and native controls keep their first tap.
   const timers = new Map<HTMLElement, number>()
   const interactive = root.querySelectorAll<HTMLElement>(
-    "#name,.print,.sticker,.features article,.archive summary,.stack>div,.timeline article,.channels a,.socials a,.primary,.resume,.contact a",
+    "#name,.print,.sticker,.features article,.archive summary,.stack>div,.timeline article,.channels a,.socials a,.primary,.resume,.contact a,.contact button,.lab button",
   )
   function activate(el: HTMLElement) {
     if (el.classList.contains("is-playing")) return

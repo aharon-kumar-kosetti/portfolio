@@ -197,9 +197,9 @@ body {
   font-weight: 650;
   line-height: 1.4;
 }
-.resume:is(:hover, .is-playing, :focus-visible) {
-  color: white;
-  background: var(--color-fg);
+.resume {
+  --fill: #000;
+  --ink: white;
 }
 .hero {
   display: grid;
@@ -273,7 +273,6 @@ body {
   transition: transform 0.22s;
 }
 .primary:is(:hover, .is-playing, :focus-visible) {
-  background: #363633;
   transform: translateY(-2px);
 }
 .primary:is(:hover, .is-playing, :focus-visible) svg {
@@ -301,12 +300,7 @@ body {
 .contact button {
   display: flex;
 }
-.portfolio
-  :is(.socials a, .contact button, .out, .channels a, .contact a):is(
-    :hover,
-    .is-playing,
-    :focus-visible
-  ) {
+.portfolio :is(.out, .channels a, .contact a):is(:hover, .is-playing, :focus-visible) {
   color: #ba390f;
 }
 .socials a:is(:hover, .is-playing, :focus-visible) {
@@ -507,7 +501,8 @@ body {
   font-weight: 670;
   padding: 7px 0;
 }
-:is(.out, .resume, .channels a):is(:hover, .is-playing, :focus-visible) svg:last-child {
+.resume:is(:hover, .is-playing, :focus-visible) svg,
+:is(.out, .channels a):is(:hover, .is-playing, :focus-visible) svg:last-child {
   transform: translate(2px, -2px);
 }
 .features {
@@ -1387,6 +1382,7 @@ body {
     stroke: var(--orange);
   }
   .intro .lede strong,
+  .story-link,
   .contact a,
   .out {
     background: linear-gradient(#ffb58a, #ffb58a) left bottom / 0 0.28em no-repeat;
@@ -1395,6 +1391,7 @@ body {
       color 0.2s;
   }
   .intro .lede strong:hover,
+  .story-link:is(:hover, :focus-visible),
   .contact a:is(.is-playing, :focus-visible),
   .out:is(:hover, :focus-visible) {
     background-size: 100% 0.28em;
@@ -1411,13 +1408,8 @@ body {
     translate: var(--drift-x, 0) var(--drift-y, 0);
     box-shadow: 0 4px 0 var(--orange);
   }
-  .socials a,
-  .contact button {
-    border-radius: 50%;
-  }
-  .socials a:is(.is-playing, :focus-visible),
-  .contact button:is(:hover, :focus-visible) {
-    background: #ffeada;
+  .portfolio .primary:is(.is-playing, :focus-visible) {
+    box-shadow: 0 4px 0 var(--color-fg);
   }
   .features article {
     position: relative;
@@ -1593,5 +1585,219 @@ body {
     .portfolio :is(.primary, .resume).is-playing {
       translate: 0 0;
     }
+  }
+}
+
+/* The S-curve travels one button height sideways from bottom to top.
+   An oversized solid tail covers wide labels without stretching the crest. */
+.portfolio :is(.primary, .resume, .socials a, .contact button, .lab button) {
+  position: relative;
+  overflow: hidden;
+}
+.socials a {
+  border-radius: 50%;
+}
+.lab button {
+  --fill: #d6ceff;
+  --ink: #29253d;
+}
+.lab button[aria-pressed="true"] {
+  --fill: #563eae;
+  --ink: white;
+}
+.wave {
+  --crest: 68px;
+  visibility: hidden;
+  position: absolute;
+  inset: 0 calc(-1 * var(--crest)) 0 0;
+  gap: inherit;
+  pointer-events: none;
+  user-select: none;
+  background: var(--fill, var(--orange));
+  color: var(--ink, #171611);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='100' viewBox='0 0 1200 100'%3E%3Cpath d='M0 0H1094C1189 17 1099 74 1194 100H0Z'/%3E%3C/svg%3E")
+    right center / auto 100% no-repeat;
+  transform: translateX(-100%);
+}
+.wave > span {
+  display: flex;
+  gap: inherit;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding-right: var(--crest);
+  transform: translateX(100%);
+}
+.resume .wave,
+.socials .wave,
+.contact .wave,
+.lab .wave {
+  --crest: 52px;
+}
+.portfolio :is(.is-playing, :focus-visible, :active) > .wave,
+.portfolio :is(.is-playing, :focus-visible, :active) > .wave > span {
+  visibility: visible;
+  transform: none;
+}
+@media (hover: hover) {
+  .portfolio :hover > .wave,
+  .portfolio :hover > .wave > span {
+    visibility: visible;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Inverse transforms keep both faces precisely aligned, even mid-reversal. */
+  .wave {
+    transition:
+      transform 0.57s cubic-bezier(0.33, 0.02, 0.14, 1),
+      visibility 0.57s linear;
+  }
+  .socials .wave,
+  .contact .wave,
+  .lab .wave {
+    transition-duration: 0.42s;
+  }
+  .wave > span {
+    transition: inherit;
+  }
+  .contact button:is(.is-playing, :focus-visible) svg,
+  .socials a:is(.is-playing, :focus-visible) svg {
+    rotate: -9deg;
+    scale: 1.08;
+  }
+  .contact button svg,
+  .socials a svg {
+    transition:
+      rotate 0.38s var(--spring),
+      scale 0.38s var(--spring);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .monogram span {
+    display: inline-block;
+  }
+  .monogram:is(:hover, :focus-visible) span {
+    animation: dot-hop 0.6s var(--glide);
+  }
+  .mast li a:after {
+    transform-origin: right;
+    transition: transform 0.32s var(--glide);
+  }
+  .mast li a:is(:hover, :focus-visible, [aria-current]):after {
+    transform-origin: left;
+  }
+  .out:is(:hover, :focus-visible) svg:last-child,
+  .contact a:is(:hover, :focus-visible) svg,
+  .channels a:is(:hover, :focus-visible) svg:last-child {
+    animation: send-arrow 0.5s var(--glide);
+  }
+  .foot .out:is(:hover, :focus-visible) svg {
+    animation: dot-hop 0.57s var(--glide);
+    transform: translateY(-2px);
+  }
+  .saaradhi:before,
+  .saaradhi:after {
+    transition: translate 0.55s var(--glide);
+  }
+  .features article.is-playing .saaradhi:before {
+    translate: var(--drift-x, 0) var(--drift-y, 0);
+  }
+  .features article.is-playing .saaradhi:after {
+    translate: calc(-2 * var(--drift-x, 0px)) calc(-2 * var(--drift-y, 0px));
+  }
+  /* Keep native scrolling. Only the decorations are tied to scroll progress. */
+  @supports (animation-timeline: view()) {
+    .block-section {
+      position: relative;
+      view-timeline-name: --section;
+    }
+    .block-section:after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: -1px 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--orange) 80%);
+      transform-origin: left;
+      animation: trace-rule linear both;
+      animation-timeline: --section;
+      animation-range: entry 0% entry 72%;
+    }
+    .saaradhi:before,
+    .saaradhi:after {
+      animation: ripple linear both;
+      animation-timeline: view();
+    }
+    .saaradhi:after {
+      animation-direction: reverse;
+    }
+    .print .loop {
+      animation: arrow-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes dot-hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  38% {
+    translate: 0 -0.36em;
+  }
+  64% {
+    translate: 0 0.04em;
+  }
+  81% {
+    translate: 0 -0.09em;
+  }
+}
+@keyframes send-arrow {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  38% {
+    translate: 42% -42%;
+    opacity: 0;
+  }
+  39% {
+    translate: -40% 40%;
+    opacity: 0;
+  }
+}
+@keyframes trace-rule {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.9;
+  }
+  78% {
+    transform: scaleX(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.75);
+  }
+  to {
+    transform: scale(1.32);
+  }
+}
+@keyframes arrow-drift {
+  to {
+    translate: 0 25px;
+    rotate: -12deg;
   }
 }

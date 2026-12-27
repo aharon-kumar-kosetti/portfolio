@@ -1,3 +1,4 @@
+import Wave from "./Wave"
 import { ArrowUpRight, Check, Copy } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useData } from "../context/useData"
@@ -31,7 +32,7 @@ export default function Contact() {
           {profile.email} <ArrowUpRight />
         </a>
         <button aria-label="Copy email address" onClick={copy}>
-          {message === "Email copied" ? <Check size={20} /> : <Copy size={20} />}
+          <Wave>{message === "Email copied" ? <Check size={20} /> : <Copy size={20} />}</Wave>
         </button>
       </div>
       <p role="status">{message}</p>

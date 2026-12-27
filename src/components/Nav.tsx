@@ -1,3 +1,4 @@
+import Wave from "./Wave"
 import { ArrowUpRight, Menu, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useData } from "../context/useData"
@@ -86,7 +87,9 @@ export default function Nav() {
           rel="noreferrer"
           onClick={() => setOpen(false)}
         >
-          Résumé <ArrowUpRight size={17} />
+          <Wave>
+            Résumé <ArrowUpRight size={17} />
+          </Wave>
         </a>
       </nav>
     </header>
